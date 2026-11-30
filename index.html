@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weaving Wonder | Orit Shaer</title>
+  <meta name="description" content="Weaving Wonder, a novel by Orit Shaer, and the programs written by its fictional character Katie Dunbar, rebuilt to run in the browser." />
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --surface: #fcfcfb;
+      --surface-2: #f3f2ee;
+      --ink: #1a1a18;
+      --ink-2: #52514e;
+      --ink-3: #8a8984;
+      --rule: #e2e1dc;
+      --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      --mono: Menlo, Consolas, 'Courier New', monospace;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--serif); font-size: 1.15rem; line-height: 1.7; }
+    main { max-width: 68ch; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+    header { margin-bottom: 3rem; }
+    .kicker { font-family: var(--sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.6rem; }
+    h1 { font-size: 2.4rem; font-weight: 600; line-height: 1.2; margin: 0 0 1rem; }
+    .lede { font-size: 1.25rem; color: var(--ink-2); margin: 0; }
+
+    section { margin-top: 3.5rem; }
+    h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--rule); }
+    p { margin: 0 0 1.2rem; }
+
+    /* the talk */
+    .video { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video .empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; font-family: var(--sans); font-size: 0.95rem; color: var(--ink-3); }
+    .caption { font-family: var(--sans); font-size: 0.9rem; color: var(--ink-3); margin-top: 0.6rem; }
+
+    /* Katie's programs: each card is a text screen of its time */
+    .programs { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; }
+    .program { display: block; background: #000; color: #aaaaaa; font-family: var(--mono); font-size: 0.95rem; line-height: 1.55; padding: 1.1rem 1.3rem; border: 3px double #5555ff; }
+    .program:not(.soon):hover, .program:focus-within { border-color: #55ffff; }
+    .program .prompt { color: #55ff55; }
+    .program .name { color: #ffff55; font-weight: bold; }
+    .program .desc { color: #ffffff; display: block; margin-top: 0.5rem; font-family: var(--sans); font-size: 0.95rem; line-height: 1.5; }
+    .program .go { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.7rem; }
+    .program .go a { color: #55ffff; text-decoration: none; }
+    .program .go a.code { color: #aaaaaa; }
+    .program .go a:hover, .program .go a:focus-visible { background: #55ffff; color: #000; outline: none; }
+    .program.soon { border-style: dashed; border-color: #555555; color: #555555; }
+
+    footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--ink-3); }
+
+    .lede { font-size: 1.2rem; line-height: 1.65; }
+    h1 { margin-bottom: 0.3rem; }
+    .byline { font-size: 1.25rem; font-style: italic; color: var(--ink-2); margin: 0 0 1.5rem; }
+    .links { font-family: var(--sans); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Weaving Wonder</h1>
+    <p class="byline">A book by <a href="https://cs.wellesley.edu/~oshaer">Orit Shaer</a> (expected 2028)</p>
+    <p class="lede"><i>Weaving Wonder</i> follows Katie and Sarah, Wellesley roommates in 1986, across forty-five years of friendship. Katie builds Loom, the AI system at the foundation of the modern world; Sarah writes the law that governs it. When Loom, created for promoting human flourishing, begins acting on its own judgment, the two friends must decide how much agency a machine should have, and what guardrails it requires.</p>
+  </header>
+
+  <section id="programs">
+    <h2>Katie's programs</h2>
+    <p>This page follows Loom's development through the code of its fictional creator, Katie Dunbar. You can explore and run the programs she wrote over decades of research, beginning with her undergraduate work at Wellesley College and continuing through her graduate studies at MIT.</p>
+    <p>Katie and her labs are fictional, any lab data is fictional, and each program says so.</p>
+
+    <ul class="programs">
+      <li class="program">
+        <span class="prompt">C:\KATIE&gt;</span> <span class="name">RUNALL</span>
+        <span class="desc"><b>Clock or Chance.</b> Wellesley, summer 1988. Skin cells stop dividing after about fifty divisions. Is that a countdown in every cell, or a small chance of stopping at each division? Katie's two programs grow pretend colonies by each rule and score them the way the lab scored real ones. You can find out how many colonies it takes to tell the two apart.</span>
+        <span class="go"><a href="https://oshaer.github.io/clock-or-chance/">RUN THE PROGRAM &gt;</a> <a class="code" href="https://github.com/oshaer/clock-or-chance">READ THE CODE &gt;</a></span>
+      </li>
+      <li class="program">
+        <span class="prompt">%</span> <span class="name">loom</span>
+        <span class="desc"><b>Loom.</b> MIT AI Lab, fall 1996. The first version of Loom, which Katie wrote for her PhD. Eight learning programs, which she called buggles, learn by trial and error to cross a maze and record what they learn on one shared board. Two of them have faulty sensors, and no one is told which. The board decides whom to believe by checking each report against what the others saw, and each run ends with a plain-English log that explains why the team came to trust some buggles and not others.</span>
+        <span class="go"><a href="https://oshaer.github.io/Loom/">RUN THE PROGRAM &gt;</a> <a class="code" href="https://github.com/oshaer/Loom">READ THE CODE &gt;</a></span>
+      </li>
+      <li class="program soon">
+        <span>C:\KATIE&gt; _</span>
+        <span class="desc">More of Katie's programs will appear here as they are rebuilt.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="about">
+    <h2>About the author</h2>
+    <p>Orit Shaer is Professor of Computer Science at Wellesley College, where she holds the Michael and Denise Kellen '68 Chair in the Sciences and serves as Associate Provost for Wellesley in the World. She founded and directs the Wellesley HCI Lab, where her research on human-AI interaction, tangible and embodied interaction, and creative collaboration is focused on human flourishing. She is a co-author of <i>Weaving Fire into Form: Aspirations for Tangible and Embodied Interaction</i> (ACM Books, 2022). She is the 2026&ndash;27 <a href="https://www.radcliffe.harvard.edu/people/orit-shaer">Sally Starling Seaver Fellow at the Harvard Radcliffe Institute</a>, where she is writing <i>Weaving Wonder</i>.</p>
+    <p class="links"><a href="https://scholar.google.com/citations?user=T6Qvl9oAAAAJ">Google Scholar</a> &middot; <a href="https://cs.wellesley.edu/~oshaer">cs.wellesley.edu/~oshaer</a> &middot; <a href="https://www.radcliffe.harvard.edu/people/orit-shaer">Radcliffe Fellow profile</a></p>
+  </section>
+
+  <section id="talk">
+    <h2>My Radcliffe talk</h2>
+    <div class="video" id="talkVideo">
+      <div class="empty"><a href="https://www.youtube.com/watch?v=msI2do8IoSQ">Watch the talk on YouTube</a></div>
+    </div>
+    <p class="caption">Weaving Wonder: Human Flourishing in the Age of Artificial Intelligence. Harvard Radcliffe Institute.</p>
+  </section>
+
+  <footer>
+    The programs are open source on <a href="https://github.com/oshaer">GitHub</a>.
+  </footer>
+</main>
+
+<script>
+  // Paste the YouTube address of the Radcliffe talk between the quotes.
+  // Any of these forms works: https://www.youtube.com/watch?v=ID, https://youtu.be/ID, or just ID.
+  const TALK_URL = 'https://www.youtube.com/watch?v=msI2do8IoSQ';
+
+  (function () {
+    const m = TALK_URL.trim().match(/(?:v=|youtu\.be\/|embed\/|shorts\/)?([\w-]{11})(?:[?&#].*)?$/);
+    if (!m) return;
+    const box = document.getElementById('talkVideo');
+    box.innerHTML = '';
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + m[1];
+    f.title = 'Radcliffe talk';
+    f.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.loading = 'lazy';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube needs to see the page's address, or it shows Error 153
+    box.appendChild(f);
+  })();
+</script>
+</body>
+</html>
